@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@700&family=Amiri:wght@700&family=Fustat:wght@800&family=Alexandria:wght@800&family=Rakkas&family=Readex+Pro:wght@600&family=Markazi+Text:wght@700&family=Rubik:wght@700&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%}
 body{font:400 1.06rem/1.85 'IBM Plex Sans Arabic',Tahoma,sans-serif;color:#2b2532;background:#fff}img{display:block;width:100%;height:auto}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .in{width:min(100% - 2*clamp(1.1rem,4vw,4rem),84rem);margin-inline:auto}
 header{padding-block:clamp(2.2rem,5vw,4.5rem) clamp(1.8rem,3vw,3rem)}h1{font-size:clamp(2.2rem,5.500vw,4.400rem);line-height:1.35;font-weight:700}header p{max-width:46rem;margin-top:.7rem;font-size:1.14rem}
@@ -38,5 +38,11 @@ footer{padding-block:clamp(3rem,6vw,5rem)}footer h2{font-family:inherit;font-wei
 <ul><li>أنهي واحد حسّيتي إنه إنتِ؟</li><li>إيه اللي ضايقك في الباقي؟</li><li>فيه حاجة في تصميم تاني تحبي تاخديها؟</li></ul>
 <p>مش لازم تختاري واحد كامل. ينفع تقولي: ترتيب ده، بألوان ده.</p>
 <p>وفيه جمل صغيرة تحت بعض الرسوم مش من كلامك، زي «كل مربع ساعة». لو اخترتي تصميم فيه جمل زي دي، راجعيها الأول.</p></footer>
+<script>
+// coming back from a design: the lettering loads late and moves the sections, so land again once it is in
+{ const at = location.hash && document.getElementById(location.hash.slice(1)); let mine = true;
+  for (const e of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(e, () => mine = false, { once: true, passive: true });
+  const land = () => at && mine && at.scrollIntoView(); document.fonts?.ready.then(land); addEventListener('load', () => document.fonts?.ready.then(land)); }
+</script>
 </body>
 </html>
