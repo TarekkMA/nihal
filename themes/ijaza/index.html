@@ -100,7 +100,7 @@ h1 i{font-style:normal;font-feature-settings:"calt" 0} /* without this the dot o
 .bar .hand{font-size:1.5rem;line-height:1.6;text-decoration:none;white-space:nowrap;margin-inline-end:auto}
 .bar a:not(.btn,.hand){display:flex;align-items:center;min-height:2.75rem;font-weight:500;text-decoration:none;white-space:nowrap}
 .bar a:not(.btn,.hand):hover{text-decoration:underline;text-decoration-color:var(--violet);text-decoration-thickness:2px}
-.bar .btn{width:auto;min-height:2.75rem;padding:.4rem 1.2rem .3rem;font-size:1.02rem;white-space:nowrap}
+.bar .btn{gap:0;width:auto;min-height:2.75rem;padding:.4rem 1.2rem .3rem;font-size:1.02rem;white-space:nowrap}
 /* a strip of the window's border */
 .frieze{height:2.2rem;overflow:clip;background:var(--lit);border-block:1px solid var(--rule)}
 .frieze i{display:block;height:100%;margin-inline:-12rem;background:var(--frieze) 50% 50%/auto 100% repeat-x}
@@ -143,7 +143,7 @@ h1 i{font-style:normal;font-feature-settings:"calt" 0} /* without this the dot o
 .can h3 b{color:var(--deep);font-weight:inherit}
 .can p{margin-top:.2rem}
 .can .bits{font-weight:700;margin-top:.35rem}
-.can .go{display:grid;gap:.35rem;justify-items:center;min-width:13.5rem}
+.can .go{display:grid;gap:.35rem;justify-items:center;text-align:center;min-width:13.5rem}
 .can .go .btn{width:100%}
 .can .go a:not(.btn){display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500}
 .moment{margin-top:clamp(3rem,6vw,4.5rem)}
@@ -288,43 +288,29 @@ h1 i{font-style:normal;font-feature-settings:"calt" 0} /* without this the dot o
 .tale .who-am{font:700 clamp(1.2rem,1.8vw,1.4rem)/1.8 var(--head);color:var(--deep);margin-bottom:1rem}
 .tale p+p{margin-top:1.1rem}
 .creds{background:var(--paper);border-radius:1rem;padding:clamp(1.5rem,2.8vw,2.2rem)}
-.creds ul{margin-top:.4rem}
-.creds li{padding:.95rem 0 .8rem;line-height:1.6}
-.creds li+li{border-top:1px solid var(--rule)}
+.creds{grid-column:1/-1}
+.creds ul{margin-top:.8rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.4rem,3vw,2.6rem)}
+.creds li{padding:.95rem 0 .8rem;line-height:1.6;border-top:1px solid var(--rule)}
 .creds b{display:block;font:700 1.16rem/1.65 var(--head)}
 .creds bdi{display:block;text-align:right}
 
-/* forms and questions */
+/* services, prices and questions */
+.price{line-height:1.5}
+.price b{font:700 1.5rem/1.5 var(--head);color:var(--deep);white-space:nowrap}
+.acts .price{align-self:center;margin:0}
 .talk{padding-block:var(--gap)}
-.talk .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:start}
-form{margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.35rem 1.2rem}
-form .full{grid-column:1/-1}
-label,legend{font-weight:700;display:block;padding:0}
-fieldset{border:0;padding:0;min-width:0}
-input:not([type=radio],[type=checkbox]),select,textarea{width:100%;margin-top:.35rem;min-height:3.2rem;padding:.65rem .9rem;border:1.5px solid #8f7fa0;border-radius:.6rem;background:var(--lit);color:var(--ink);font:400 1.08rem/1.6 var(--body)}
-textarea{min-height:7.5rem;resize:vertical}
-select{appearance:none;padding-inline-end:2.8rem!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 5.5 8 11l5.500-5.500' fill='none' stroke='%234D4255' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:left 1rem center!important;background-size:1rem!important}
-::placeholder{color:#766a80;opacity:1}
-input:hover,select:hover,textarea:hover{border-color:var(--deep)}
-input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:0;border-color:var(--deep)}
-[aria-invalid=true]{border-color:#a13f55!important}
-.err{display:block;color:#983a50;font-weight:500;font-size:1rem;margin-top:.25rem}
-.err:empty{display:none}
-.kinds{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
-.kinds label{display:flex;align-items:center;min-height:2.9rem;padding:.3rem 1.15rem .2rem;border-radius:2rem;box-shadow:inset 0 0 0 1.5px var(--violet);cursor:pointer;font-weight:500;transition:background .25s}
-.kinds input{position:absolute;opacity:0;pointer-events:none}
-.kinds label:hover{background:var(--mist)}
-.kinds label:has(:checked){background:var(--button);font-weight:700}
-.kinds label:has(:focus-visible){outline:3px solid var(--deep);outline-offset:3px}
-.info{grid-column:1/-1;background:var(--mist);border-radius:.8rem;padding:1.2rem 1.4rem;display:grid;gap:.7rem}
-.info div{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;line-height:1.7}
-.info dt{font-weight:700}.info dd{margin:0}
-.ok{display:grid;grid-template-columns:1.5rem 1fr;gap:.7rem;font-weight:400;line-height:1.65;cursor:pointer}
-.ok input{width:1.35rem;height:1.35rem;margin-top:.22rem}
-.slip{grid-column:1/-1;background:var(--lit);border:1.5px dashed var(--violet);border-radius:.6rem;padding:1.2rem 1.4rem}
-.slip pre{font:inherit;white-space:pre-wrap;margin-top:.6rem;overflow-wrap:anywhere}
+.prices{margin-top:1.4rem;border-top:2px solid var(--violet)}
+.prices li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13.5rem) 14rem;gap:.5rem clamp(1.2rem,3vw,2.6rem);align-items:center;padding-block:1.15rem 1.05rem;border-bottom:1px solid var(--rule)}
+.prices .btn{width:100%;grid-column:3}
+.next{margin-top:1.3rem}
+.photo,.her{margin:0}
+.photo img{width:100%;border-radius:.6rem}
+figcaption{line-height:1.6}
+.photo figcaption,.her figcaption{margin-top:.6rem;font-weight:500}
+.her figcaption{text-align:center}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 clamp(2rem,5vw,4.5rem);margin-top:var(--gap)}
 .faq details{border-bottom:1px solid var(--rule)}
-.faq details:first-of-type{border-top:1px solid var(--rule);margin-top:1.4rem}
+.faq details:first-of-type{border-top:1px solid var(--rule)}
 .faq summary{display:grid;grid-template-columns:1fr 1.1rem;gap:1rem;align-items:center;cursor:pointer;list-style:none;padding:.95rem 0;font:700 1.22rem/1.65 var(--head)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary svg{width:1.1rem;color:var(--deep);transition:transform .35s var(--out)}
@@ -404,6 +390,8 @@ footer p{line-height:1.7}
 /* lines are drawn when they arrive */
 .move .arch .line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke .4s,stroke-width .4s,stroke-dashoffset 1.6s calc(.1s + var(--i,0)*.12s) cubic-bezier(.5,.1,.3,1)}
 .move .in .arch .line{stroke-dashoffset:0}
+.move .her .scene img{transition:scale 1.8s var(--out)}
+.move .tale:not(.in) .her img{scale:1.16}
 .move .stars li::before{scale:0;rotate:-90deg;transition:scale .7s calc(var(--i,0)*.08s) var(--out),rotate .9s calc(var(--i,0)*.08s) var(--out)}
 .move .stars li.in::before{scale:1;rotate:0deg}
 .move .topics li::after{transform:scaleX(0);transition:transform 1s calc(var(--i,0)*.09s) var(--out)}
@@ -420,7 +408,12 @@ footer p{line-height:1.7}
 @media (max-width:64rem){.top nav .wide{display:none}.bar a.wide:not(.btn,.hand){display:none}}
 @media (max-width:60rem){
   .doors{grid-template-columns:1fr 1fr;row-gap:2.2rem}
-  .book,.duo,.monthly,.pitch,.tracks,.tale,.talk .wrap,.moment{grid-template-columns:minmax(0,1fr)}
+  .book,.duo,.monthly,.pitch,.tracks,.tale,.faq,.moment{grid-template-columns:minmax(0,1fr)}
+  .her{order:-1;width:min(100%,30rem);margin-inline:auto}
+  .photo{max-width:34rem}
+  .prices li{grid-template-columns:minmax(0,1fr) 14rem}
+  .prices li>div{grid-column:1/-1}
+  .prices .btn{grid-column:2}
   .duo .room{order:-1;max-width:32rem;margin-inline:auto}
   .ticket,.facts{max-width:34rem;width:100%}
   .terms{grid-template-columns:1fr 1fr}
@@ -430,10 +423,9 @@ footer p{line-height:1.7}
   .proof li:nth-child(n+3){border-top:1px solid var(--rule)}
   .chat{columns:2}
   .can>li{grid-template-columns:clamp(8.5rem,24vw,12rem) minmax(0,1fr)}
-  .can .go{grid-column:2;grid-auto-flow:column;justify-content:start;align-items:center;gap:1.2rem;min-width:0}
+  .can .go{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1.2rem;min-width:0}
   .can .go .btn{width:auto}
-  .creds ul{columns:2;column-gap:2rem}
-  .creds li{break-inside:avoid;border-top:1px solid var(--rule)}
+  .creds ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* phones and upright tablets: her words, then the window */
 @media (max-width:47.99rem),(max-aspect-ratio:1/1){
@@ -456,7 +448,7 @@ footer p{line-height:1.7}
   .circle .r-majlis{width:calc(100% + 2*var(--gut));margin-inline:calc(-1*var(--gut));max-width:none}
   .circle .cover{padding-top:2.4rem}
 }
-@media (max-width:22rem){.top{gap:.6rem}.top .hand{font-size:1.4rem}.top nav{gap:.75rem}.top nav a{font-size:.95rem}}
+@media (max-width:22rem){.bar .btn span{display:none}.top{gap:.6rem}.top .hand{font-size:1.4rem}.top nav{gap:.75rem}.top nav a{font-size:.95rem}}
 @media (max-width:40rem){
   .btn{width:100%}
   .hero .acts{gap:.7rem}
@@ -466,12 +458,12 @@ footer p{line-height:1.7}
   .doors li+li{border-top:1px solid var(--rule)}
   .arch{grid-row:1/3}
   .doors b{margin:0}.doors small{align-self:start}
-  .proof ul,.terms,form{grid-template-columns:1fr}
+  .proof ul,.terms,.creds ul,.prices li{grid-template-columns:minmax(0,1fr)}
+  .prices .btn{grid-column:1}
   .proof li{padding:.75rem 0 .65rem!important}
   .proof li::before{display:none}
   .proof li+li{border-top:1px solid var(--rule)}
-  .gain .stars,.awaits ul,.creds ul{columns:1}
-  .creds li:first-child{border-top:0}
+  .gain .stars,.awaits ul{columns:1}
   .topics{gap:0 1.2rem}
   .topics li{font-size:1.05rem}
   .chat{columns:1}
@@ -481,11 +473,10 @@ footer p{line-height:1.7}
   .can>li{grid-template-columns:clamp(7.4rem,36vw,9.5rem) minmax(0,1fr);gap:.8rem 1.1rem;padding-block:1.5rem}
   .can>li>div:nth-child(2){display:contents}
   .can p,.can .go{grid-column:1/-1;margin:0}
-  .can .go{grid-auto-flow:row;justify-content:stretch;justify-items:center;gap:.2rem}
+  .can .go{display:grid;justify-items:center;gap:.2rem}
   .can .go .btn{width:100%}
   .bar .wrap{min-height:3.7rem}
   .shots{grid-template-columns:1fr 1fr}
-  .info div{grid-template-columns:1fr;gap:0}
 }
 </style>
 </head>
@@ -496,12 +487,12 @@ footer p{line-height:1.7}
 <symbol id="chev" viewBox="0 0 16 16"><path d="M2.500 5.500 8 11l5.500-5.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 
-<div class="bar" id="bar" inert><nav class="wrap" aria-label="قائمة سريعة"><a class="hand" href="#top">نهال جمال</a><a class="wide" href="#parents">للأهالي</a><a class="wide" href="#teachers">للمعلمات</a><a class="wide" href="#schools">للمدارس والحضانات</a><a class="wide" href="#academies">للأكاديميات</a><a href="#who">الخدمات</a><a class="btn" href="#talk">تواصل</a></nav></div>
+<div class="bar" id="bar" inert><nav class="wrap" aria-label="قائمة سريعة"><a class="hand" href="#top">نهال جمال</a><a class="wide" href="#parents">للأهالي</a><a class="wide" href="#teachers">للمعلمات</a><a class="wide" href="#schools">للمدارس والحضانات</a><a class="wide" href="#academies">للأكاديميات</a><a href="#who">الخدمات</a><a class="btn" href="#talk">الأسعار<span>&nbsp;والتسجيل</span></a></nav></div>
 <div class="first" id="top">
   <header class="wrap top">
     <a class="hand" href="#top">نهال جمال</a>
     <nav aria-label="القائمة الرئيسية">
-      <a class="wide" href="#parents">للأهالي</a><a class="wide" href="#teachers">للمعلمات</a><a class="wide" href="#schools">للمدارس والحضانات</a><a class="wide" href="#academies">للأكاديميات</a><a href="#workshops">ورشة الشهر</a><a href="#story">من أنا</a><a href="#talk">تواصل</a>
+      <a class="wide" href="#parents">للأهالي</a><a class="wide" href="#teachers">للمعلمات</a><a class="wide" href="#schools">للمدارس والحضانات</a><a class="wide" href="#academies">للأكاديميات</a><a href="#workshops">ورشة الشهر</a><a href="#story">من أنا</a><a href="#talk">الأسعار</a>
     </nav>
   </header>
   <div class="wrap hero">
@@ -540,13 +531,13 @@ footer p{line-height:1.7}
   <ul class="can">
     <li><div class="arch"><div class="scene"><img src="../../src/art/svc-circle.webp" width="600" height="540" alt="" loading="lazy"></div><svg viewBox="0 0 300 270" aria-hidden="true"><path class="line" pathLength="1" d="M12 266V132C12 74 100 44 150 8C200 44 288 74 288 132V266Z"/></svg></div>
       <div><h3>تقدري <b>تحضري مجلس قراءة الكتاب</b></h3><p>«من قلب المعمعة»: نقرأ ونطبّق سوا من كتاب «السلوك الإيجابي عند الطفل: السنوات الثلاث الأولى».</p><p class="bits">ثلاثة شهور، بلقاء أسبوعي. التسجيل متاح دلوقتي.</p></div>
-      <div class="go"><a class="btn" href="#talk" data-form="circle">سجّلي في المجلس</a><a href="#circle">تفاصيل المجلس</a></div></li>
+      <div class="go"><p class="price" data-price="circle"></p><a class="btn" href="#talk" data-form="circle">سجّلي في المجلس</a><a href="#circle">تفاصيل المجلس</a></div></li>
     <li><div class="arch"><div class="scene"><img src="../../src/art/svc-consult.webp" width="600" height="540" alt="" loading="lazy"></div><svg viewBox="0 0 300 270" aria-hidden="true"><path class="line" pathLength="1" d="M12 266V132C12 74 100 44 150 8C200 44 288 74 288 132V266Z"/></svg></div>
       <div><h3>تقدري <b>تحجزي استشارة تربوية خاصة</b></h3><p>لو عندك موقف بيتكرر مع طفلك: نفهمه سوا، ونتفق على خطوات عملية تناسب طفلك وظروف أسرتك.</p></div>
-      <div class="go"><a class="btn" href="#talk" data-form="consult">احجزي استشارة</a><a href="#consult">تفاصيل الاستشارة</a></div></li>
+      <div class="go"><p class="price" data-price="consult"></p><a class="btn" href="#talk" data-form="consult">احجزي استشارة</a><a href="#consult">تفاصيل الاستشارة</a></div></li>
     <li><div class="arch"><div class="scene"><img src="../../src/art/svc-workshop.webp" width="600" height="540" alt="" loading="lazy"></div><svg viewBox="0 0 300 270" aria-hidden="true"><path class="line" pathLength="1" d="M12 266V132C12 74 100 44 150 8C200 44 288 74 288 132V266Z"/></svg></div>
       <div><h3>تقدري <b>تحضري ورشة مجانية كل شهر</b></h3><p>كل شهر موضوع تربوي مختلف، بنتعلم فيه من المواقف الحقيقية ونجرّب أدوات تساعدنا في يومنا.</p><p class="bits">من يناير ٢٠٢٧.</p></div>
-      <div class="go"><a class="btn" href="#talk" data-form="workshop">سجّلي في الورشة</a><a href="#workshops">تفاصيل الورش</a></div></li>
+      <div class="go"><p class="price" data-price="workshop"></p><a class="btn" href="#talk" data-form="workshop">سجّلي في الورشة</a><a href="#workshops">تفاصيل الورش</a></div></li>
   </ul>
   <div class="moment">
     <p class="lead-word"><span>البس…</span><span>يلا…</span><span>لمّ اللعب…</span><span>اقفل الشاشة…</span></p>
@@ -568,7 +559,8 @@ footer p{line-height:1.7}
     <div class="leafpage cover">
       <div class="tome"><img src="../../src/art/book-cover.webp" width="480" height="730" loading="lazy" alt="غلاف كتاب السلوك الإيجابي عند الطفل: السنوات الثلاث الأولى"></div>
       <span class="flag">المجلس قائم حاليًا والتسجيل متاح</span>
-      <a class="btn" href="#talk" data-form="circle">اعرفي تفاصيل المجلس وسجّلي</a>
+      <p class="price" data-price="circle"></p>
+      <a class="btn" href="#talk" data-form="circle">سجّلي في المجلس</a>
     </div>
   </article>
   </div>
@@ -580,7 +572,7 @@ footer p{line-height:1.7}
       <ul class="topics" aria-label="مواضيع مناسبة للاستشارة">
         <li>حدود وروتين</li><li>نوبات غضب</li><li>خلافات بين الأطفال</li><li>تعاون واستقلالية</li><li>صعوبات يومية في التواصل</li>
       </ul>
-      <a class="btn" href="#talk" data-form="consult">احجزي استشارة تربوية</a>
+      <div class="acts"><a class="btn" href="#talk" data-form="consult">احجزي استشارة تربوية</a><p class="price" data-price="consult"></p></div>
     </div>
     <div role="img" aria-label="رسم: أم بتحكي ونهال بتسمعها، بينهم صينية شاي"><div class="room r-advice" style="aspect-ratio:900/785"><div class="lay l-back" style="--x:0.238%;--y:5.823%;--w:97.381%"><img src="../../src/art/advice-back.webp" width="1227" height="1016" alt="" loading="lazy"></div><div class="lay l-right" style="--x:51.746%;--y:41.310%;--w:40.556%"><img src="../../src/art/advice-right.webp" width="511" height="519" alt="" loading="lazy"></div><div class="lay l-left" style="--x:8.095%;--y:42.038%;--w:40.556%"><img src="../../src/art/advice-left.webp" width="511" height="518" alt="" loading="lazy"></div><div class="lay l-front" style="--x:38.810%;--y:84.531%;--w:22.857%"><img src="../../src/art/advice-front.webp" width="288" height="119" alt="" loading="lazy"></div></div></div>
   </div>
@@ -619,6 +611,7 @@ footer p{line-height:1.7}
         <li>٣٠ ساعة تدريبية</li>
         <li>أونلاين مباشر أو حضوري</li>
         <li>شهادة إتمام التدريب</li>
+        <li class="price" data-price="teacher"></li>
       </ul>
     </div></div>
   </div>
@@ -654,8 +647,9 @@ footer p{line-height:1.7}
   <div class="for-schools">
     <p class="tag">بيئة تربوية أفضل للطفل، وأدوات عملية للمعلمات، وشراكة أقوى مع أولياء الأمور.</p>
     <div class="pitch">
-      <p>كيف نساعد المعلمات على إدارة الفصول والتعامل مع السلوكيات الصعبة دون اللجوء إلى العقاب أو الصراخ؟ وكيف نبني ثقافة تربوية مشتركة داخل المؤسسة، تمتد من الفصل إلى البيت؟</p>
-      <p style="margin:0">نقدم برامج تدريبية مبنية على منهج الانضباط الإيجابي، تجمع بين الفهم النظري والتطبيق العملي، وتراعي احتياجات مؤسستكم والتحديات التي تواجه المعلمات والأهالي.</p>
+      <div><p>كيف نساعد المعلمات على إدارة الفصول والتعامل مع السلوكيات الصعبة دون اللجوء إلى العقاب أو الصراخ؟ وكيف نبني ثقافة تربوية مشتركة داخل المؤسسة، تمتد من الفصل إلى البيت؟</p>
+      <p>نقدم برامج تدريبية مبنية على منهج الانضباط الإيجابي، تجمع بين الفهم النظري والتطبيق العملي، وتراعي احتياجات مؤسستكم والتحديات التي تواجه المعلمات والأهالي.</p></div>
+      <figure class="photo"><img src="../../src/art/worksheets.webp" width="960" height="720" loading="lazy" alt="مشاركات في ورشة، وفي إيديهن أوراق العمل"><figcaption>من أوراق العمل في إحدى ورش نهال</figcaption></figure>
     </div>
     <div class="gain">
       <h3>ما الذي تضيفه البرامج لمؤسستكم؟</h3>
@@ -671,7 +665,7 @@ footer p{line-height:1.7}
   </div>
   <div class="for-academies">
     <p class="lead">حقيبتان من إعداد نهال جمال، مبنيتان على منهج الانضباط الإيجابي، ولكل لقاء أهداف وتطبيق ومخرجات واضحة. يمكن تقديم الحقيبة كاملة أو على مراحل، والاتفاق على المواعيد والتسجيل قبل التنفيذ.</p>
-    <div class="acts"><a class="btn" href="#talk" data-form="inst">اطلبوا عرضًا تدريبيًا</a></div>
+    <div class="acts"><a class="btn" href="#talk" data-form="academy">اطلبوا عرضًا تدريبيًا</a></div>
   </div>
 
   <div class="tracks">
@@ -706,7 +700,7 @@ footer p{line-height:1.7}
   </div>
   <div class="for-schools">
     <p class="mix">يمكنكم اختيار ورشة مستقلة، أو برنامج متكامل، أو مجموعة برامج وفقًا لاحتياجات مؤسستكم، حضوريًا أو أونلاين.</p>
-    <div class="acts"><a class="btn" href="#talk" data-form="inst">اطلبوا عرضًا تدريبيًا مناسبًا لمؤسستكم</a></div>
+    <div class="acts"><a class="btn" href="#talk" data-form="school">اطلبوا عرضًا تدريبيًا مناسبًا لمؤسستكم</a><p class="price" data-price="school"></p></div>
   </div>
   <dl class="terms">
     <div><dt>المجموعة</dt><dd>من ٥ إلى ٢٠ مشاركًا</dd></div>
@@ -744,6 +738,7 @@ footer p{line-height:1.7}
         <p>بدأتُ بالعمل التطوعي مع المراهقين، ثم سنوات في تدريب الأطفال. ومع الوقت تبيّن لي أن كثيرًا مما نتمنى أن يكتسبه الطفل حين يكبر يمكن أن نبدأ العمل عليه وهو صغير، وأن التحديات التي يواجهها الأطفال مرتبطة بما نحتاج نحن الكبار إلى تعلّمه. فتركت العمل في الهندسة وإدارة المشروعات وتخصصت في التربية، وحصلت على اعتماد الانضباط الإيجابي للأهالي من <bdi lang="en">Positive Discipline Association</bdi>، ثم على اعتماد الطفولة المبكرة بعده بعام.</p>
         <p>وأنا أيضًا أم، والتعلّم بالنسبة لي رحلة لا تنتهي. حلمي أن يجد كل طفل فرصة أفضل، وأن تستطيع كل أم أن توفّر لطفلها بيئة يكبر فيها وهو واثق في نفسه، قادر على أن يعتمد على نفسه، وله أثر في أمته.</p>
       </div>
+      <figure class="her"><div class="arch"><div class="scene"><img src="../../src/art/her-teaching.webp" width="1080" height="972" loading="lazy" alt="نهال جمال واقفة بتقدّم ورشة تدريبية"></div><svg viewBox="0 0 300 270" aria-hidden="true"><path class="line" pathLength="1" d="M12 266V132C12 74 100 44 150 8C200 44 288 74 288 132V266Z"/></svg></div><figcaption>نهال وهي بتقدّم ورشة تدريبية</figcaption></figure>
       <div class="creds">
         <h3>الاعتمادات والدراسة</h3>
         <ul>
@@ -761,57 +756,71 @@ footer p{line-height:1.7}
 <section class="talk" id="talk" aria-labelledby="tk-h">
   <div class="wrap">
     <div>
-      <h2 id="tk-h">ابعتي رسالة لنهال</h2>
-      <form id="form" novalidate>
-        <fieldset class="full"><legend>اختاري الخدمة</legend><div class="kinds" id="kinds"></div></fieldset>
-        <dl class="info" id="info" hidden></dl>
-        <div id="fields" style="display:contents"></div>
-        <div class="full" id="consent">
-          <label class="ok"><input type="checkbox" name="ok" id="ok" aria-describedby="ok-e"><span>موافقة إن بياناتي تُستخدم للرد عليّا بس.</span></label>
-          <span class="err" id="ok-e"></span>
-        </div>
-        <div class="full"><button class="btn" type="submit" id="send">ابعتي الرسالة</button></div>
-        <div class="slip" id="slip" role="status" hidden></div>
-      </form>
+      <h2 id="tk-h">الخدمات والأسعار</h2>
+      <ul class="prices" id="prices">
+      <li data-for="parents"><div><h3>مجلس «من قلب المعمعة»</h3><p>قراءة وتطبيق للأهالي، بلقاء أسبوعي.</p></div><p class="price" data-price="circle"></p><a class="btn" href="#talk" data-form="circle">سجّلي في المجلس</a></li>
+      <li data-for="parents"><div><h3>استشارة تربوية خاصة</h3><p>جلسة فردية عن موقف بيتكرر مع طفلك.</p></div><p class="price" data-price="consult"></p><a class="btn" href="#talk" data-form="consult">احجزي استشارة</a></li>
+      <li data-for="parents"><div><h3>ورشة الشهر للأهالي</h3><p>موضوع مختلف كل شهر، من يناير ٢٠٢٧.</p></div><p class="price" data-price="workshop"></p><a class="btn" href="#talk" data-form="workshop">سجّلي في الورشة</a></li>
+      <li data-for="teachers"><div><h3>برنامج معلمات الطفولة المبكرة</h3><p>١٠ لقاءات، ٣٠ ساعة، أونلاين مباشر أو حضوري.</p></div><p class="price" data-price="teacher"></p><a class="btn" href="#talk" data-form="teacher">سجّلي في البرنامج</a></li>
+      <li data-for="schools"><div><h3>تدريبات المدارس والحضانات</h3><p>تدريب للمعلمات وبرامج للأهالي، في مقركم أو أونلاين.</p></div><p class="price" data-price="school"></p><a class="btn" href="#talk" data-form="school">اطلبوا عرضًا تدريبيًا</a></li>
+      <li data-for="academies"><div><h3>التعاون مع الأكاديميات</h3><p>ورشة منفردة، أو برنامج متكامل، أو تعاون مستمر.</p></div><p class="price" data-price="academy"></p><a class="btn" href="#talk" data-form="academy">اطلبوا عرضًا تدريبيًا</a></li>
+      </ul>
+      <p class="next">كل زرار بيفتح فورم جوجل في صفحة جديدة. بعد ما تبعتيه، نهال بتتواصل معاكي على واتساب لتأكيد التفاصيل والحجز، وبياناتك بتُستخدم للرد عليكي بس.</p>
+      <p class="next" data-wa hidden>عندك سؤال تاني؟ <a href="#talk">ابعتي لنهال على واتساب</a></p>
     </div>
     <div class="faq">
       <h2>أسئلة بتتكرر</h2>
+      <div>
       <details><summary>المجلس هيحل عصبيتي على ولادي؟<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#chev"/></svg></summary><p>مش بشكل مباشر، ولا في يوم وليلة. مفيش عصاية سحرية هتخلّيني أهدى فجأة، لكن فيه تعلُّم وممارسة ومحاولات. ولما نتعرّف على بدائل، ونغيّر طريقة تفكيرنا في اللي الطفل بيعمله، ده ممكن يقلل العصبية والضيق.</p></details>
       <details><summary>الاستشارة تعتبر علاج نفسي؟<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#chev"/></svg></summary><p>لأ، دي جلسة إرشاد تربوي، مش تشخيص نفسي أو طبي ولا علاج، ومفيش وعد إن المشكلة تتحل في جلسة واحدة. ولو محتاجين دعم متخصص، هقولك بوضوح.</p></details>
-      <details><summary>ينفع أكتب تفاصيل عن طفلي في الرسالة؟<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#chev"/></svg></summary><p>يكفي سنه والموضوع بشكل عام. من فضلك ما تكتبيش اسمه، أو أي تشخيص أو تفاصيل صحية.</p></details>
+      <details><summary>ينفع أكتب تفاصيل عن طفلي في الفورم؟<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#chev"/></svg></summary><p>يكفي سنه والموضوع بشكل عام. من فضلك ما تكتبيش اسمه، أو أي تشخيص أو تفاصيل صحية.</p></details>
       <details><summary>ورشة الشهر حضوري ولا أونلاين؟<svg viewBox="0 0 16 16" aria-hidden="true"><use href="#chev"/></svg></summary><p>بيتحدد مع كل ورشة، وهيكون مكتوب هنا مع الموعد.</p></details>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<section class="later" aria-labelledby="dw-h">
+<section class="later" aria-label="الخاتمة">
   <div class="wrap">
-    <div>
-      <h2 id="dw-h">طب لما جربتي، إيه اللي حصل؟</h2>
+    <div data-no-wa>
+      <h2>أحاول غرس فسيلتي</h2>
+      <p>الفسيلة نبتة صغيرة، بتكبر لما تاخد وقتها ورعايتها.</p>
+    </div>
+    <div data-wa hidden>
+      <h2>طب لما جربتي، إيه اللي حصل؟</h2>
       <p>لو جربتي حاجة ومشتغلتش معاكي، ده بالذات اللي يهمني ترجعي تحكيه.</p>
-      <a class="btn" href="#talk" data-form="message">احكيلي</a>
+      <a class="btn" href="#talk">احكيلي</a>
     </div>
     <div role="img" aria-label="رسم: نفس الشباك بعد فترة، والفسيلة كبرت وبقت أطول من الكتب"><div class="room r-study" style="aspect-ratio:900/1120"><div class="lay l-sky" style="--x:13.563%;--y:11.576%;--w:72.874%"><img src="../../src/art/study-sky.webp" width="951" height="1277" alt="" loading="lazy"></div><div class="lay l-sun" style="--x:56.169%;--y:47.845%;--w:23.218%"><img src="../../src/art/study-sun.webp" width="303" height="302" alt="" loading="lazy"></div><div class="lay l-land" style="--x:13.563%;--y:12.254%;--w:72.874%"><img src="../../src/art/study-land.webp" width="951" height="1266" alt="" loading="lazy"></div><div class="lay l-frame" style="--x:1.992%;--y:4.064%;--w:96.092%"><img src="../../src/art/study-frame.webp" width="1254" height="1494" alt="" loading="lazy"></div><div class="lay l-things" style="--x:34.483%;--y:66.256%;--w:57.318%"><img src="../../src/art/study-things.webp" width="748" height="408" alt="" loading="lazy"></div><div class="lay l-tree" style="--x:7.280%;--y:21.244%;--w:34.253%"><img src="../../src/art/study-tree.webp" width="447" height="1128" alt="" loading="lazy"></div></div></div>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <div><p class="hand">أحاول غرس فسيلتي</p><p>الفسيلة نبتة صغيرة، بتكبر لما تاخد وقتها ورعايتها.</p></div>
+    <div data-no-wa><p class="hand">نهال جمال</p></div>
+    <div data-wa hidden><p class="hand">أحاول غرس فسيلتي</p><p>الفسيلة نبتة صغيرة، بتكبر لما تاخد وقتها ورعايتها.</p></div>
     <p><a href="#who">اختيار المسار</a></p>
   </div>
 </footer>
 
 <script>
 /* ===== بيانات تتغيّر: مكان واحد للتعديل ===== */
-const LINKS = {                 // روابط Google Forms. لما الرابط يتحط، الزر يفتحه مباشرة.
-  circle: '',                   // مجلس من قلب المعمعة
-  workshop: '',                 // ورشة الشهر: فورم واحد ثابت، بيتعدّل محتواه كل شهر
-  consult: '',                  // الاستشارة
-  online: '', offline: ''       // تدريب المعلمات
-}
+const PRICES = {                // الأسعار زي ما نهال كتبتها. بتظهر في كل مكان من هنا. الأكاديميات لسه من غير سعر.
+  circle: '<b>٥٠٠ جنيه</b> لمدة ٣ شهور', consult: '<b>٤٠٠ جنيه</b>', workshop: '<b>مجانية</b>',
+  teacher: '<b>٢٠٠٠ جنيه</b> للبرنامج كاملًا', school: 'تبدأ من <b>١٠٠٠ جنيه</b>', academy: ''
+};
 const WORKSHOP = { month: 'يناير ٢٠٢٧', title: '', when: '', how: '' };   // بيتعدّل أول كل شهر
-const CONTACT = { whatsapp: '' };    // للمؤسسات والرسائل. e.g. '2010XXXXXXXX'. Empty = review mode, nothing is sent.
+const CONTACT = { whatsapp: '' };    // e.g. '2010XXXXXXXX'. لما الرقم يتحط، يظهر زر «احكيلي» وسطر الواتساب لوحدهم.
+const FORM = (id, topic) => `https://docs.google.com/forms/d/e/${id}/viewform` + (topic ? '?usp=pp_url&entry.1034929570=' + encodeURIComponent(topic) : '');
+const PARENTS = '1FAIpQLSdGWnyViBt6uRBBEt3mO-4nIuddSIMCQuASlLNUBcdTMb-3xw';   // فورم الأهالي واحد للمجلس والورش، وبيفتح واسم الخدمة مكتوب
+const LINKS = {                 // فورمات جوجل بتاعة نهال
+  circle: FORM(PARENTS, 'مجلس «من قلب المعمعة»'),
+  workshop: FORM(PARENTS, 'ورشة الشهر، ' + WORKSHOP.month),
+  consult: FORM('1FAIpQLScHtCYc1g--S3XKrVpd71rSwW6na0awGBo9gtGhKLUtILnTbg'),
+  teacher: FORM('1FAIpQLScPTDBtMf4YBPiwQLFosVwmNE65b0q9mBhcWZJamdeNplzZ6A'),
+  school: FORM('1FAIpQLSdlxPDFuvN0nfMguYFlv-YiDJSxa7EmogjMDr-Hq7waZWsJyA'),
+  academy: FORM('1FAIpQLSfxzumXp3sawlpnyrcQ3KH5BebTv5PQyjGhcYtJR-zc5icJYg')
+};
 const PROGRAMS = [
   ['التعامل مع سوء السلوك: بدائل عملية للعقاب', ['أسس الانضباط الإيجابي وبدائل العقاب','بناء الروتين وتعزيز التعاون','وضع الحدود وإدارة المواقف الصعبة','حل المشكلات وإصلاح الأخطاء']],
   ['حدود واضحة من غير عقاب ولا تساهل', ['الجمع بين الحنان والحزم','وضع حدود واضحة والتعامل مع اعتراض الطفل','الثبات على الحدود ومتابعة الاتفاقات']],
@@ -825,8 +834,12 @@ const PROGRAMS = [
 /* ===== نهاية البيانات ===== */
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* every button opens its own Google Form; every price comes from PRICES */
+$$('[data-form]').forEach(a => { a.href = LINKS[a.dataset.form]; a.target = '_blank'; a.rel = 'noopener'; });
+$$('[data-price]').forEach(e => { e.innerHTML = PRICES[e.dataset.price]; e.hidden = !e.innerHTML; });
+if (CONTACT.whatsapp) { $$('[data-wa]').forEach(e => { e.hidden = false; $$('a', e).forEach(a => { a.href = 'https://wa.me/' + CONTACT.whatsapp; a.target = '_blank'; a.rel = 'noopener'; }); }); $$('[data-no-wa]').forEach(e => e.hidden = true); }
 
 /* programmes */
 const count = n => n === 2 ? 'لقاءان' : n.toLocaleString('ar-EG') + ' لقاءات';
@@ -848,7 +861,7 @@ function openPath(move) {
   $$('.path').forEach(p => p.classList.toggle('open', p.id === id));
   mark('.doors a', door);
   if (id === 'p-inst') { $('#p-inst').classList.toggle('academies', key === 'academies'); const h = $('#in-h'); h.textContent = h.dataset[key]; $$('#p-inst .list').forEach(d => d.open = key === 'academies'); }
-  setKind({ parents:'circle', circle:'circle', consult:'consult', workshops:'workshop', teachers:'teacher' }[key] || 'inst');
+  $('#prices').prepend(...$$('#prices li').filter(l => l.dataset.for === door));   /* her own services come first in the price list */
   if (!move) return;
   const to = need ? $('#s-' + key) : document.getElementById(id);
   to.focus({ preventScroll: true });
@@ -860,62 +873,6 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => { if (a.hash =
 /* the bar that follows her down the page */
 { const bar = $('#bar'), show = on => { bar.classList.toggle('on', on); bar.inert = !on; }; new IntersectionObserver(([e]) => show(!e.isIntersecting && e.boundingClientRect.top < 0)).observe($('.top')); }
 
-/* one form, a shape for each request */
-const NAME = ['name','الاسم','text',1], PHONE = ['phone','رقم الهاتف','tel',1];
-const F = {
-  circle: { chip:'المجلس', title:'سجّلي في مجلس «من قلب المعمعة»', send:'سجّلي في المجلس', links:[['circle','افتحي فورم المجلس']],
-    info:[['محتوى المجلس','قراءة أجزاء من كتاب «السلوك الإيجابي عند الطفل: السنوات الثلاث الأولى»، وشروحات مسجلة، ولقاءات للنقاش والتطبيق'],['المدة','ثلاثة شهور، بلقاء أسبوعي'],['الاشتراك والدفع','السعر وطريقة الدفع هيتكتبوا هنا قبل فتح الفورم']],
-    fields:[NAME, PHONE] },
-  workshop: { chip:'ورشة الشهر', title:'سجّلي في ورشة الشهر', send:'سجّلي في الورشة', links:[['workshop','افتحي فورم الورشة']], fields:[NAME, PHONE] },
-  consult: { chip:'استشارة', title:'احجزي استشارة تربوية', send:'احجزي استشارة', links:[['consult','افتحي فورم الاستشارة']],
-    fields:[NAME, PHONE, ['age','عمر الطفل','text',0,'مثلًا: سنتين ونص'],['time','وقت يناسبك للتواصل','text',0,'مثلًا: بعد الساعة ٨ مساءً'],['topic','الموضوع بشكل عام','area',0,'من غير اسم الطفل أو أي تفاصيل صحية']] },
-  teacher: { chip:'تدريب المعلمات', title:'سجّلي اهتمامك بتدريب المعلمات', send:'سجّلي واعرفي التفاصيل', links:[['online','افتحي فورم التدريب الأونلاين'],['offline','افتحي فورم التدريب الحضوري']],
-    fields:[NAME, PHONE, ['want','النسخة',['أونلاين مباشر','حضوري'],1],['role','هل أنتِ طالبة أم معلمة أم غير ذلك؟',['طالبة','معلمة','غير ذلك'],1],['years','الخبرة التدريسية','text',1,'سنوات الخبرة، أو «لا توجد خبرة بعد»'],['ages','المرحلة العمرية اللي بتشتغلي معاها، إن وجدت','text',0],['why','ليه حابة تنضمي للتدريب؟','area',0]] },
-  inst: { chip:'مدرسة أو أكاديمية', title:'اطلبوا عرضًا تدريبيًا', send:'أرسلوا الطلب', links:[],
-    fields:[['org','اسم الجهة','text',1],['name','الاسم والصفة','text',1],['reach','رقم واتساب أو إيميل','text',1],['want','نوع البرنامج',['تدريب المعلمات','برامج الأهالي','الاثنان معًا'],1],['size','العدد التقريبي','text',0],['when','الموعد والمكان المفضل','text',0,'في مقركم أو أونلاين'],['topic','احتياجات باختصار','area',0]] },
-  message: { chip:'رسالة لنهال', title:'ابعتي رسالة لنهال', send:'ابعتي الرسالة', links:[], fields:[NAME, ['reach','رقم واتساب أو إيميل','text',1],['topic','رسالتك','area',1,'من غير اسم الطفل أو أي تفاصيل صحية']] }
-};
-$('#kinds').innerHTML = Object.entries(F).map(([k, f]) => `<label><input type="radio" name="kind" value="${k}">${f.chip}</label>`).join('');
-const kept = {}, live = k => F[k].links.filter(([l]) => LINKS[l]);
-function setKind(kind, want) {
-  const f = F[kind], open = live(kind);
-  $(`[name=kind][value=${kind}]`).checked = true;
-  $$('#fields [name]').forEach(e => kept[e.name] = e.value);
-  $('#fields').innerHTML = open.length ? open.map(([l, t]) => `<a class="btn full" href="${esc(LINKS[l])}" target="_blank" rel="noopener">${t}</a>`).join('') : f.fields.map(([k, l, t, req, hint], i) => {
-    const a = `id="f-${k}" name="${k}" aria-describedby="e-${k}"${req ? ' required' : ''}`;
-    const c = Array.isArray(t) ? `<select ${a}>${t.map(o => `<option>${o}</option>`).join('')}</select>` : t === 'area' ? `<textarea ${a} placeholder="${hint || ''}"></textarea>` : `<input type="${t}" ${a} placeholder="${hint || ''}"${k === 'name' ? ' autocomplete="name"' : t === 'tel' ? ' autocomplete="tel" dir="auto"' : ''}>`;
-    return `<div class="${t === 'area' || k === 'role' || k === 'years' || k === 'ages' ? 'full' : ''}"><label for="f-${k}">${l}</label>${c}<span class="err" id="e-${k}"></span></div>`;
-  }).join('');
-  $$('#fields [name]').forEach(e => { if (kept[e.name] && (e.tagName !== 'SELECT' || [...e.options].some(o => o.value === kept[e.name]))) e.value = kept[e.name]; });
-  if (want && $('#f-want')) $('#f-want').value = want;
-  $('#info').innerHTML = (f.info || []).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join(''); $('#info').hidden = !f.info;
-  $('#consent').hidden = $('#send').hidden = !!open.length;
-  $('#tk-h').textContent = f.title; $('#send').textContent = f.send; $('#slip').hidden = true;
-}
-$$('[name=kind]').forEach(r => r.addEventListener('change', () => setKind(r.value)));
-$$('[data-form]').forEach(a => {
-  const k = a.dataset.form, url = LINKS[k === 'teacher' ? (a.dataset.want === 'حضوري' ? 'offline' : 'online') : k];
-  if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; } else a.addEventListener('click', () => setKind(k, a.dataset.want));
-});
-
-const flag = (el, msg) => { document.getElementById(el.getAttribute('aria-describedby')).textContent = msg; msg ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'); return !msg; };
-$('#form').addEventListener('input', e => { if (e.target.hasAttribute('aria-invalid')) flag(e.target, ''); });
-$('#form').addEventListener('submit', e => {
-  e.preventDefault();
-  const kind = $('[name=kind]:checked').value, inst = kind === 'inst';
-  const bad = $$('#fields [required]').filter(el => !flag(el, el.value.trim() ? '' : (inst ? 'نحتاج هذه المعلومة حتى نرد عليكم' : 'محتاجين المعلومة دي عشان نقدر نرد عليكي')));
-  const ok = $('#ok');
-  if (!flag(ok, ok.checked ? '' : 'علّمي هنا عشان نقدر نستخدم بياناتك في الرد')) bad.push(ok);
-  if (bad.length) { bad[0].focus(); return; }
-  const text = [F[kind].title, ...F[kind].fields.map(([k, l]) => [l, $('#f-' + k).value.trim()]).filter(r => r[1]).map(r => r[0] + ': ' + r[1])].join('\n');
-  if (CONTACT.whatsapp) { open(`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener'); return; }
-  const slip = $('#slip');
-  slip.innerHTML = `<strong>دي نسخة مراجعة، ومفيش بيانات اتبعتت.</strong> ده شكل اللي هيوصل لنهال:<pre>${esc(text)}</pre>`;
-  slip.hidden = false;
-  slip.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'nearest' });
-});
-
-setKind('message');
 openPath(false);
 if (PATHS[location.hash.slice(1)]) requestAnimationFrame(() => openPath(true));
 
@@ -958,7 +915,7 @@ if (document.documentElement.classList.contains('move')) {
   const once = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); once.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .2 });
   $$('main h2, .can h3, .choice h3, .gain h3, .tracks-h, .later h2').forEach(h => h.classList.add('wr'));
   $$('.lead-word span, .proof li').forEach(e => e.style.setProperty('--i', [...e.parentNode.children].indexOf(e)));
-  ['.doors li', '.can>li', '.topics li', '.stars li', '.wr', '.lead-word'].forEach(s => $$(s).forEach((e, i) => { if (s !== '.lead-word') e.style.setProperty('--i', i % 5); once.observe(e); }));
+  ['.doors li', '.can>li', '.tale', '.topics li', '.stars li', '.wr', '.lead-word'].forEach(s => $$(s).forEach((e, i) => { if (s !== '.lead-word') e.style.setProperty('--i', i % 5); once.observe(e); }));
 
   /* messages: they queue, so two never arrive together */
   let line = 0; const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -969,7 +926,7 @@ if (document.documentElement.classList.contains('move')) {
   /* the training numbers count up once */
   const AR = d => String(d).replace(/\d/g, c => '٠١٢٣٤٥٦٧٨٩'[c]), tally = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; tally.unobserve(e.target); const n = e.target.firstChild, full = n.data, m = full.match(/[٠-٩]+/), to = +m[0].replace(/./g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)), t0 = performance.now();
     (function step(t) { const p = clamp((t - t0) / 1100); n.data = p < 1 ? full.replace(m[0], AR(Math.max(1, Math.round(to * out(p))))) : full; if (p < 1) requestAnimationFrame(step); })(t0); }), { threshold: .8 });
-  $$('.facts li').filter(li => /^[٠-٩]+/.test(li.textContent)).forEach(li => tally.observe(li));
+  $$('.facts li:not(.price)').filter(li => /^[٠-٩]+/.test(li.textContent)).forEach(li => tally.observe(li));
 }
 </script>
 <style>.rv{position:fixed;z-index:90;inset:auto 0 0;display:flex;justify-content:center;align-items:stretch;gap:0;background:#fff;color:#222;border-top:1px solid #d5d2da;font:500 .95rem/1.35 Tahoma,Arial,sans-serif;direction:rtl}
