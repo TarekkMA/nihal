@@ -19,6 +19,8 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{background:var(--paper);color:var(--ink);font:400 var(--fs,1.1rem)/var(--lh) var(--text);overflow-x:clip}
+/* moving parts must never widen the page: phones zoom out to fit them, and the bar slips out of reach */
+main,header,.later,footer{overflow-x:clip}
 h1,h2,h3,h4,.head{font-family:var(--head);font-weight:var(--headw);line-height:1.5;text-wrap:balance}
 p{text-wrap:pretty}
 ul,ol{list-style:none;padding:0}
@@ -133,7 +135,6 @@ footer{background:var(--acc);color:#fff;--focus:#fff}footer .in{display:flex;fle
 @media (max-width:64rem){.doors{grid-template-columns:1fr 1fr}.proof ul,.facts ul{grid-template-columns:1fr 1fr}.creds ul{grid-template-columns:1fr 1fr}.creds li:last-child{grid-column:1/-1}}
 @media (max-width:52rem){.choice.open,.pick ul,.p-ask,.gain ul,.ten,.tracks,.terms,.talk .in,.later .in{grid-template-columns:minmax(0,1fr)}.voices{grid-template-columns:1fr 1fr}.voices figure{grid-column:auto!important;grid-row:auto!important}.voices .big,.voices figure:last-child{grid-column:1/-1!important}.l-txt{grid-row:auto}}
 @media (max-width:40rem){.valance{height:3.2rem}.hero{padding:5.500rem .7rem}.hero .medal{width:14rem}.say{padding:1.8rem 1.3rem 3rem}.cart{stroke-width:4}h1{font-size:min(9vw,2.600rem)}.doors{gap:.8rem}.doors a{padding:.5rem}.doors p{padding:.7rem .4rem;margin-top:.5rem}.path .in{padding-inline:calc(var(--gut)*.4 + 2.900rem)}.path .in::before{inset-inline:calc(var(--gut)*.4)}.voices,.creds ul,.proof ul{grid-template-columns:minmax(0,1fr)}.awaits{columns:1}.name{font-size:1.5rem}nav.menu{gap:.9rem}.path .btn{padding-inline:.9rem}}
-main{overflow-x:clip}
 </style>
 </head>
 <body>

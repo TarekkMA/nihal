@@ -19,6 +19,8 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 body{background:var(--paper);color:var(--ink);font:400 var(--fs,1.1rem)/var(--lh) var(--text);overflow-x:clip}
+/* moving parts must never widen the page: phones zoom out to fit them, and the bar slips out of reach */
+main,header,.later,footer{overflow-x:clip}
 h1,h2,h3,h4,.head{font-family:var(--head);font-weight:var(--headw);line-height:1.5;text-wrap:balance}
 p{text-wrap:pretty}
 ul,ol{list-style:none;padding:0}
